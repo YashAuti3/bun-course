@@ -1,9 +1,22 @@
-console.log("Hello via Bun!");
+import figlet from "figlet" 
+const server = Bun.serve({
+    port:3000,
+    fetch(req){
+        const url = new URL(req.url)
+        if(url.pathname === "/"){
 
-const z= 10;
-const read = (text :string)=>{
-    return text;
-}
+        const body = figlet.textSync("Hello world ")
+        return new Response(body)
+ }
+    if(url.pathname === "/about"){
+        return new Response("This is about page")
+    }
 
-const message =  read("hello wolrd");
-console.log(message);
+        if(url.pathname === "/contact"){
+            return new Response("contact us ")
+        }
+        return new Response('404');
+    }
+})
+
+console.log(`Server running at http://localhost:${server.port}`)
